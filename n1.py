@@ -7,7 +7,7 @@ def Mwriter():
                 continue
             break
         except ValueError:
-            print("Неверно введенный размер массива")
+            print("Неверно введенный размер матрицы")
             continue
     return m
 
@@ -37,13 +37,13 @@ res2 = generatorfunc(res1)
 res3 = sortirovkarr(res2)
 print(f"\n\nРазмер матрицы: {res1}\n")
 
-print("Исходный массив:")
+print("Исходная матрица:")
 for i in range(res1):
     print(f'{res2[i]}') 
 
 print('')
 
-print("Итоговый массив:")
+print("Итоговая матрица:")
 for i in range(res1):
     print(f'{res3[i]}')
 
