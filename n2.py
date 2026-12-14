@@ -17,33 +17,40 @@ def MakeCaps(n):
     capitals={}
     for i in range(n):
         while True:
-            country = input("Введите название одной страны ")
+            country = input("Введите название одной страны: ").strip()
             if country=="":
                 print("Пустой ввод! Попробуйте ещё раз.")
                 continue
-            if not country.isalpha():
+            if not country.replace(" ","").replace('-','').isalpha():
                 print("Введено число или недопустимые символы! Введите название буквами.")
+                continue
+            if country in capitals:
+                print("Такая страна уже есть, введите другую")
                 continue
             break
         while True:
-            cap = input("Введите название одной столицы ")
+            cap = input("Введите название одной столицы ").strip()
             if cap=="":
                 print("Пустой ввод! Попробуйте ещё раз.")
                 continue
-            if not cap.isalpha():
+            if not cap.replace(" ","").replace('-','').isalpha():
                 print("Введено число или недопустимые символы! Введите название буквами.")
+                continue
+            if cap in capitals.values():
+                print("Такая столица уже есть, введите другую")
                 continue
             break
         capitals[country]=cap
     return capitals
 
 def opredelitel(capitals):
+    print(f"Доступные страны: {', '.join(capitals.keys())} ")
     while True:
-        name = input("Введите название одной из доступных стран: ")
+        name = input("Введите название одной из доступных стран: ").strip()
         if not name:
             print("Пустой ввод! Попробуйте ещё раз.")
             continue
-        if not name.isalpha():
+        if not name.replace(' ','').replace('-','').isalpha():
             print("Введено число или недопустимые символы! Введите название буквами.")
             continue
         if name not in capitals:
