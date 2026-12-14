@@ -6,7 +6,7 @@ def Mwriter():
                 print("Размер матрицы не может быть меньше нуля")
                 continue
             break
-        except ValueError:
+        except (ValueError,EOFError):
             print("Неверно введенный размер матрицы")
             continue
     return m
@@ -46,4 +46,3 @@ print('')
 print("Итоговая матрица:")
 for i in range(res1):
     print(f'{res3[i]}')
-
