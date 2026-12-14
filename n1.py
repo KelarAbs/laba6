@@ -13,6 +13,7 @@ def Mwriter():
 
 
 
+
 def generatorfunc(m):
     from random import randint
     arr = [[randint(1,500) for i in range(m)] for i in range(m)]
@@ -29,20 +30,42 @@ def sortirovkarr(arr):
                     finarr[k][j], finarr[k][j+1] = finarr[k][j+1], finarr[k][j]
     return finarr
     
+def Main():
+    print("\t\tВыберете действие")
+    print("Запустить алгоритм - 1")
+    print("Выход - 2")
+    while True:
+        vibor = input("Введите номер действия:  ")
+        if vibor=='':
+            print("Пустой ввод! Попробуйте ещё раз.")
+            continue
+        try:
+            vibor = int(vibor)
+        except (ValueError,EOFError):
+            print("Введено число или недопустимые символы! Введите название буквами.")
+            continue
+        break
+    if vibor==1:
+        res1 = Mwriter()
+        res2 = generatorfunc(res1)
+        res3 = sortirovkarr(res2)
 
-res1 = Mwriter()
+        print(f"\n\nРазмер матрицы: {res1}\n")
+        print("Исходная матрица:")
 
-res2 = generatorfunc(res1)
+        for i in range(res1):
+            print(f'{res2[i]}') 
 
-res3 = sortirovkarr(res2)
-print(f"\n\nРазмер матрицы: {res1}\n")
+        print('')
 
-print("Исходная матрица:")
-for i in range(res1):
-    print(f'{res2[i]}') 
+        print("Итоговая матрица:")
 
-print('')
+        for i in range(res1):
+            print(f'{res3[i]}')
 
-print("Итоговая матрица:")
-for i in range(res1):
-    print(f'{res3[i]}')
+    if vibor==2:
+        print("Завершение работы")
+        return 0
+
+
+Main()

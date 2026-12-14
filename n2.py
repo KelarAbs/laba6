@@ -59,8 +59,28 @@ def opredelitel(capitals):
         break
     return capitals[name]
 
+def Main():
+    print("\t\tВыберете действие")
+    print("Запустить алгоритм - 1")
+    print("Выход - 2")
+    while True:
+        vibor = input("Введите номер действия:  ")
+        if vibor=='':
+            print("Пустой ввод! Попробуйте ещё раз.")
+            continue
+        try:
+            vibor = int(vibor)
+        except (ValueError,EOFError):
+            print("Введено число или недопустимые символы! Введите название буквами.")
+            continue
+        break
+    if vibor==1:
+        res1 = N()
+        res2 = MakeCaps(res1)
+        res3 = opredelitel(res2)
+        print(res3)
 
-res1 = N()
-res2 = MakeCaps(res1)
-res3 = opredelitel(res2)
-print(res3)
+    if vibor==2:
+        print("Завершение работы")
+
+Main()
